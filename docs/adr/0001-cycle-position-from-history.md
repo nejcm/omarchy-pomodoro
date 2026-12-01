@@ -1,9 +1,5 @@
 # 0001: Derive cycle position from history
 
-## Status
-
-Accepted.
-
 ## Context
 
 The timer needs the number of completed pomodoros today to choose a short or
@@ -20,17 +16,9 @@ an accepted consequence of treating history as the source.
 
 ## Consequences
 
-The history array used to retain 50 rows. Once the cycle count came from that
-array, reaching the cap froze today's count even as new rows replaced old
-ones. The frozen count silently stopped long breaks.
-
-`HISTORY_CAP` therefore rose to 2,881. The bound allows a deliberately
-generous 48-hour local day at the minimum one-minute duration:
-`48 * 60 / 1 = 2,880`, plus one. Local days can exceed 25 hours after an
-offset change, so an ordinary 24- or 25-hour bound is not enough. The 48-hour
-figure is a safety margin, not an expected day length.
-
-Retaining up to 2,881 rows made the old history view too expensive: its nested
-`Repeater` could instantiate thousands of delegates. The file still retains
-up to 2,881 rows for cycle correctness, while the history screen independently
-renders only the newest 200.
+History retention is now cycle state, not just a display concern. The old
+50-row cap froze today's count once reached, which silently stopped long
+breaks, so `HISTORY_CAP` is sized so a single local day can never fill it.
+Retaining that many rows made rendering the full history too expensive, so the
+history screen renders only a bounded slice of the newest rows, independently
+of the cap.
