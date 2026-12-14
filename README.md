@@ -14,7 +14,7 @@ tray icon, no window to manage — just a widget in a bar you already look at.
 
 Listed on [Omarchy Plugins](https://omarchyplugins.com/plugin.html?id=io.github.nejcm.pomodoro).
 
-![The pomodoro panel: countdown, play and reset controls, and a session log](preview.png)
+![The pomodoro panel: countdown with bar widget, session history, and settings](preview.png)
 
 ## Requirements
 
