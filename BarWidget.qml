@@ -233,7 +233,9 @@ BarWidget {
     readonly property string barText: !timer || timer.idle ? idleGlyph
         : (timer.mode === Model.MODE_POMODORO
            && (timer.phase === Model.PHASE_SHORT || timer.phase === Model.PHASE_LONG)
-           ? String.fromCharCode(0xf0f4) + " " : "") + Model.mmss(timer.remainingSeconds)
+           ? String.fromCharCode(0xf0f4) + (root.vertical ? "\n" : " ") : "")
+          + (root.vertical ? Model.mmss(timer.remainingSeconds).replace(":", "\n")
+                      : Model.mmss(timer.remainingSeconds))
 
     // --- panel routing contract -------------------------------------------
     // Must live on this bar-widget root, not the nested panel — Bar.qml's

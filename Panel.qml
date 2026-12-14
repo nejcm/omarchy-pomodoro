@@ -10,6 +10,7 @@ import QtQuick
 import QtQuick.Controls as QQC
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -93,7 +94,7 @@ Panel {
 
   // Guarded so the panel renders before the bar is injected, same pattern
   // as shell/plugins/panels/clock/Panel.qml.
-  readonly property color contentForeground: bar ? bar.foreground : Color.foreground
+  readonly property color contentForeground: bar ? bar.foreground : Commons.Color.foreground
   readonly property string contentFontFamily: bar ? bar.fontFamily : Style.font.family
 
   // ---- glyphs ------------------------------------------------------------
