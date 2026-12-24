@@ -2,21 +2,19 @@
 
 ## Development
 
-No build step and no npm dependencies. Four checks run on every pull request
+No build step and no npm dependencies. Three checks run on every pull request
 and on pushes to `master` ([.github/workflows/checks.yml](.github/workflows/checks.yml)),
 all runnable locally:
 
 ```bash
 node Model.test.js
 node Release.test.js
-node Comments.test.js
 ```
 
 `Model.js` holds the pure logic (formatting, validation, history parsing and
 capping) and `Model.test.js` is a plain `assert` self-check — no framework.
 `Release.js` holds the version-bump logic used by the release workflow, with
-`Release.test.js` as its self-check in the same shape. `Comments.test.js` limits
-code comments (see [Comments](#comments)). The last check parses
+`Release.test.js` as its self-check in the same shape. The last check parses
 `manifest.json`, which catches a typo that would otherwise make the plugin
 silently undiscoverable.
 
@@ -32,21 +30,6 @@ one of them — the run produced 317 warnings, none of them real. See
   invisible in review. Stay in U+F0xx to U+F2xx, which Nerd Fonts v3 kept.
 - The wheel changes the duration only while idle, so a brushed touchpad cannot
   change a live countdown.
-
-## Comments
-
-Write no new comments. Record a decision in an [ADR](docs/adr/), and open an
-issue for a workaround. The only comments that belong in the code warn about a
-trap that is not visible at that line, such as an order that must not change.
-
-`Comments.test.js` holds the number of comment lines allowed in each file; every
-other file is allowed none. Adding a comment fails the check, and so does
-removing one until you lower the number. Raise a number only for a trap, in one
-or two lines, and say why in the pull request.
-
-The check covers JS, QML and YAML. It counts lines, so it does not notice an
-allowed comment being reworded or replaced, and in YAML it sees only comments on
-their own line.
 
 ## Dev setup
 
