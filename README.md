@@ -222,8 +222,8 @@ monitor shows the same countdown and drives the same session.
 
 Want to change the code, run the tests, or understand how releases are cut?
 See [CONTRIBUTING.md](CONTRIBUTING.md). The [glossary](CONTEXT.md) defines the
-project's domain terms. [ADR 0001](docs/adr/0001-cycle-position-from-history.md)
-records why session history determines the Pomodoro cycle position.
+project's domain terms, and the [ADRs](docs/adr/) record why the code works the
+way it does.
 
 ## License
 
