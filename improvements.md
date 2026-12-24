@@ -33,8 +33,8 @@ not overlooked.
   banked remainder) were in this untested layer. Lifting those transitions
   into `Model.js` as pure functions over a state object would make them
   assertable without running the shell.
-- **JS lint/format tooling (ESLint, Prettier)** — would cover the 21KB
-  `Model.js` and none of the 81KB of QML where the actual bugs have been, in
+- **JS lint/format tooling (ESLint, Prettier)** — would cover the 12KB
+  `Model.js` and none of the 42KB of QML where the actual bugs have been, in
   exchange for a `package.json`, a lockfile and `node_modules` in a repo
   that otherwise clones and runs. Revisit if a second contributor arrives.
 - **`CHANGELOG.md` and npm-based release tooling** — the release workflow
@@ -57,5 +57,5 @@ not overlooked.
   family, so there is no filtered version of this check either. Real coverage
   needs an Arch CI image that builds `quickshell` from the AUR and clones
   `omarchy-shell`, rebuilt whenever either moves. The four QML files now total
-  81KB. Revisit when maintaining that CI environment is worth the added QML
+  42KB. Revisit when maintaining that CI environment is worth the added QML
   coverage.

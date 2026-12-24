@@ -1,10 +1,3 @@
-// Pure conventional-commit version bump logic. No imports, no dependencies.
-// Loadable as a CommonJS module (node/test) and runnable as a CLI:
-//   git log <range> --format='%s%x00%b%x1e' | node Release.js <current-version>
-// prints the next version, or nothing (exit 0) when no commit warrants a release.
-
-// Bump map. Deliberately narrow: a type not listed here ships no release, so a
-// `docs:` or `ci:` push cannot move the version.
 var LEVELS = { major: 3, minor: 2, patch: 1 };
 var TYPE_LEVEL = {
     feat: "minor",
@@ -15,8 +8,6 @@ var TYPE_LEVEL = {
     refactor: "patch"
 };
 
-// "major" | "minor" | "patch" | null for a single commit. A `!` after the type
-// (or scope), or a BREAKING CHANGE: footer in the body, wins over the type.
 function bumpLevel(subject, body) {
     if (typeof body === "string" && body.indexOf("BREAKING CHANGE:") !== -1) return "major";
     if (typeof subject !== "string") return null;
@@ -26,9 +17,6 @@ function bumpLevel(subject, body) {
     return TYPE_LEVEL[m[1]] || null;
 }
 
-// Next version string, or null when nothing warrants a release. Returns null
-// for a malformed `current` rather than guessing -- same fall-back-don't-clamp
-// instinct as validMinutesOr in Model.js.
 function nextVersion(current, commits) {
     if (typeof current !== "string") return null;
     var v = /^(\d+)\.(\d+)\.(\d+)$/.exec(current);
@@ -52,8 +40,6 @@ function nextVersion(current, commits) {
     return major + "." + minor + "." + (patch + 1);
 }
 
-// `<subject>\x00<body>\x1e` records, as written by git log --format. Records are
-// newline-separated on the wire, so each one is trimmed before splitting.
 function parseRecords(text) {
     if (typeof text !== "string") return [];
     var out = [];
