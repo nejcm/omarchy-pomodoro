@@ -26,6 +26,13 @@ neither resolves on a stock runner, and every type in the QML files comes from
 one of them — the run produced 317 warnings, none of them real. See
 [improvements.md](improvements.md) for the measurement and the upgrade path.
 
+## Panel notes
+
+- Build glyphs with `String.fromCharCode`; pasted private-use characters are
+  invisible in review. Stay in U+F0xx to U+F2xx, which Nerd Fonts v3 kept.
+- The wheel changes the duration only while idle, so a brushed touchpad cannot
+  change a live countdown.
+
 ## Comments
 
 Write no new comments. Record a decision in an [ADR](docs/adr/), and open an
