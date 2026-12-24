@@ -17,5 +17,8 @@ jobs:
       - name: Release version-bump unit tests
         run: node Release.test.js
 
+      - name: No new comments
+        run: node Comments.test.js
+
       - name: manifest.json parses
         run: node -e "JSON.parse(require('fs').readFileSync('manifest.json','utf8'))"
