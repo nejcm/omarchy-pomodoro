@@ -4,7 +4,7 @@
   "name": "Pomodoro",
   "version": "0.4.2",
   "author": "Nejc",
-  "license": "MIT",
+  "license": "LicenseRef-MITNC-1.0",
   "description": "Pomodoro countdown in the bar, with a session log",
   "kinds": [
     "bar-widget",
