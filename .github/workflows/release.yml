@@ -15,9 +15,6 @@ concurrency:
 jobs:
   release:
     runs-on: ubuntu-latest
-    # Skip the workflow's own release commits so it cannot loop. Belt and
-    # braces: a push made with the default GITHUB_TOKEN does not trigger
-    # workflows either.
     if: >-
       github.event_name == 'workflow_dispatch' ||
       (github.event_name == 'push' &&
@@ -62,10 +59,8 @@ jobs:
             fs.writeFileSync("manifest.json", JSON.stringify(o, null, 2) + "\n");
           '
           git commit manifest.json -m "chore(release): v$NEXT"
-          # Branch first: a tag pushed ahead of it would point at a commit that
-          # is not on master if this push loses a race.
+          # Before the tag: if this push loses a race, the tag would point off master.
           git push origin HEAD:master
-          # Idempotent: a re-run must not fail on an already-published tag.
           if git ls-remote --exit-code --refs origin "refs/tags/v$NEXT" >/dev/null 2>&1; then
             echo "tag v$NEXT already exists on origin, skipping tag push"
           else
