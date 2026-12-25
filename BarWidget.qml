@@ -40,9 +40,7 @@ BarWidget {
         if (!timer || typeof timer.claimSettingsWriter !== "function") return
         if (!timer.claimSettingsWriter(root)) return
 
-        var config = bar.shell.shellConfig
-        var census = Model.surveyBarEntries(config && config.bar ? config.bar.layout : null,
-                                            root.moduleName)
+        var census = Model.surveyShellEntries(bar.shell, root.moduleName)
         if (census.total !== 1 || census.writable !== 1) {
             if (census.total > 1)
                 warnAboutEntry("duplicate", "'" + root.moduleName + "' appears " + census.total

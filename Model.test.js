@@ -312,6 +312,9 @@ assert.strictEqual(M.serializeHistory(null), '{"version":1,"sessions":[]}');
     assert.deepStrictEqual(M.surveyBarEntries("nope", ID), { total: 0, writable: 0 });
     assert.deepStrictEqual(M.surveyBarEntries(one, ""), { total: 0, writable: 0 });
     assert.deepStrictEqual(M.surveyBarEntries(one, null), { total: 0, writable: 0 });
+
+    assert.deepStrictEqual(M.surveyShellEntries({ barConfig: { layout: one } }, ID), { total: 1, writable: 1 });
+    assert.deepStrictEqual(M.surveyShellEntries({ barConfig: {} }, ID), { total: 0, writable: 0 });
 })();
 
 assert.strictEqual(M.MODE_TIMER, "timer");
