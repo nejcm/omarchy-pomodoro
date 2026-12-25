@@ -288,6 +288,11 @@ function parseHistory(text, cap) {
     return out;
 }
 
+// Plugins get a scoped shell that exposes `barConfig`, not the host's `shellConfig`.
+function surveyShellEntries(shell, id) {
+    return surveyBarEntries(shell && shell.barConfig ? shell.barConfig.layout : null, id);
+}
+
 function surveyBarEntries(layout, id) {
     var key = String(id || "");
     var out = { total: 0, writable: 0 };
@@ -317,5 +322,5 @@ function serializeHistory(history) {
 }
 
 if (typeof module !== "undefined") {
-    module.exports = { HISTORY_CAP: HISTORY_CAP, MIN_MINUTES: MIN_MINUTES, MAX_MINUTES: MAX_MINUTES, DEFAULT_MINUTES: DEFAULT_MINUTES, MODE_TIMER: MODE_TIMER, MODE_POMODORO: MODE_POMODORO, PHASE_WORK: PHASE_WORK, PHASE_SHORT: PHASE_SHORT, PHASE_LONG: PHASE_LONG, DEFAULT_BREAK_MINUTES: DEFAULT_BREAK_MINUTES, DEFAULT_LONG_BREAK_MINUTES: DEFAULT_LONG_BREAK_MINUTES, MIN_CYCLES: MIN_CYCLES, MAX_CYCLES: MAX_CYCLES, DEFAULT_CYCLES: DEFAULT_CYCLES, mmss: mmss, validMinutesOr: validMinutesOr, validModeOr: validModeOr, validCyclesOr: validCyclesOr, phaseMinutes: phaseMinutes, nextPhase: nextPhase, phaseLabel: phaseLabel, cyclePosition: cyclePosition, start: start, pause: pause, reset: reset, completion: completion, skip: skip, stepMinutes: stepMinutes, adjustSession: adjustSession, wheelSteps: wheelSteps, pushSession: pushSession, countToday: countToday, groupByDay: groupByDay, parseHistory: parseHistory, serializeHistory: serializeHistory, surveyBarEntries: surveyBarEntries };
+    module.exports = { HISTORY_CAP: HISTORY_CAP, MIN_MINUTES: MIN_MINUTES, MAX_MINUTES: MAX_MINUTES, DEFAULT_MINUTES: DEFAULT_MINUTES, MODE_TIMER: MODE_TIMER, MODE_POMODORO: MODE_POMODORO, PHASE_WORK: PHASE_WORK, PHASE_SHORT: PHASE_SHORT, PHASE_LONG: PHASE_LONG, DEFAULT_BREAK_MINUTES: DEFAULT_BREAK_MINUTES, DEFAULT_LONG_BREAK_MINUTES: DEFAULT_LONG_BREAK_MINUTES, MIN_CYCLES: MIN_CYCLES, MAX_CYCLES: MAX_CYCLES, DEFAULT_CYCLES: DEFAULT_CYCLES, mmss: mmss, validMinutesOr: validMinutesOr, validModeOr: validModeOr, validCyclesOr: validCyclesOr, phaseMinutes: phaseMinutes, nextPhase: nextPhase, phaseLabel: phaseLabel, cyclePosition: cyclePosition, start: start, pause: pause, reset: reset, completion: completion, skip: skip, stepMinutes: stepMinutes, adjustSession: adjustSession, wheelSteps: wheelSteps, pushSession: pushSession, countToday: countToday, groupByDay: groupByDay, parseHistory: parseHistory, serializeHistory: serializeHistory, surveyBarEntries: surveyBarEntries, surveyShellEntries: surveyShellEntries };
 }
